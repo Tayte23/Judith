@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Judith , Speedy Recovery &amp; Happy New Year ✨</title>
+  <style>
+    :root{
+      /* Calm + uplifting palette (teal/blue + warm gold) */
+      --teal:#14b8a6;
+      --blue:#38bdf8;
+      --deep:#0b1228;
+      --gold:#fbbf24;
+      --pink:#fb7185;
+
+      --glass: rgba(255,255,255,0.16);
+      --glass-2: rgba(255,255,255,0.10);
+      --text: #ffffff;
+      --muted: rgba(255,255,255,0.88);
+      --shadow: 0 18px 50px rgba(0,0,0,0.35);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    body{
+      background:
+        /* Vibrant get-well flowers layer */
+        url("https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=2000&q=80") center/cover no-repeat fixed,
+        radial-gradient(900px 650px at 18% 12%, rgba(251,113,133,0.28), transparent 60%),
+        radial-gradient(900px 620px at 82% 14%, rgba(56,189,248,0.28), transparent 60%),
+        radial-gradient(850px 600px at 55% 78%, rgba(251,191,36,0.26), transparent 62%),
+        linear-gradient(to bottom, rgba(0,0,0,0.20), rgba(0,0,0,0.78));
+      background-blend-mode: screen, overlay, screen, screen, multiply;
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Soft overlay for readability */
+    body::before{
+      content:"";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(0,0,0,0.70));
+      z-index: 0;
+    }
+
+    /* Floating “wellness” icons layer */
+    .float-layer{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+      opacity: 0.55;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+    }
+
+    .floater{
+      position: absolute;
+      left: var(--x, 50vw);
+      top: var(--y, 50vh);
+      font-size: var(--s, 18px);
+      opacity: var(--o, 0.7);
+      transform: translate(-50%, -50%);
+      animation: drift var(--d, 10s) ease-in-out infinite;
+      will-change: transform;
+    }
+
+    @keyframes drift{
+      0%   { transform: translate(-50%, -50%) translateY(0px) rotate(0deg); }
+      50%  { transform: translate(-50%, -50%) translateY(-28px) rotate(8deg); }
+      100% { transform: translate(-50%, -50%) translateY(0px) rotate(0deg); }
+    }
+
+    /* Background confetti (continuous) */
+    .confetti-bg{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0.35;
+      overflow: hidden;
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,0.18));
+    }
+
+    .bg-dot{
+      position: absolute;
+      width: var(--s, 10px);
+      height: var(--s, 10px);
+      border-radius: 999px;
+      background: var(--c, #fff);
+      left: var(--x, 50vw);
+      top: var(--y, -10vh);
+      animation: fall var(--d, 10s) linear infinite;
+      opacity: var(--o, 0.8);
+      will-change: transform;
+    }
+
+    @keyframes fall{
+      from { transform: translateY(-15vh) translateX(0px) rotate(0deg); }
+      to   { transform: translateY(115vh) translateX(var(--drift, 0px)) rotate(360deg); }
+    }
+
+    /* Confetti burst layer (click) */
+    .confetti{
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+      filter: drop-shadow(0 6px 12px rgba(0,0,0,0.25));
+    }
+
+    .confetti-piece{
+      position: absolute;
+      width: var(--s, 10px);
+      height: var(--s, 10px);
+      border-radius: var(--r, 999px);
+      background: var(--c, #fff);
+      left: var(--x, 50vw);
+      top: var(--y, 50vh);
+      transform: translate(-50%, -50%) scale(0.8) rotate(0deg);
+      opacity: 0;
+      animation: pop 1200ms cubic-bezier(.16,.84,.44,1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes pop{
+      0%{ opacity: 0; transform: translate(-50%, -50%) scale(0.25) rotate(0deg); }
+      10%{ opacity: 1; }
+      60%{ opacity: 1; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1) rotate(260deg); }
+      100%{ opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 140px)) scale(0.9) rotate(520deg); }
+    }
+
+    /* Layout */
+    .wrap{
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 16px;
+      position: relative;
+      z-index: 4;
+    }
+
+    .card{
+      width: min(980px, 92vw);
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, var(--glass), var(--glass-2));
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 26px 22px;
+    }
+
+    .content{
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 780px){
+      .content{ grid-template-columns: 1fr; }
+      .confetti-cta{ justify-content: flex-start; }
+    }
+
+    .topline{
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .badge{
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: linear-gradient(135deg, rgba(56,189,248,0.22), rgba(20,184,166,0.16));
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .confetti-cta{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .hint{
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: rgba(255,255,255,0.92);
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.14);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      user-select: none;
+    }
+
+    .title{
+      margin: 10px 0 6px;
+      font-size: clamp(34px, 4.8vw, 58px);
+      line-height: 1.05;
+      letter-spacing: -0.8px;
+      text-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .pulse{
+      display: inline-block;
+      margin-left: 6px;
+      animation: pulse 1.6s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes pulse{
+      0%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(251,191,36,0.0)); }
+      50%{ transform: scale(1.18); filter: drop-shadow(0 0 16px rgba(251,191,36,0.75)); }
+      100%{ transform: scale(1); filter: drop-shadow(0 0 0 rgba(251,191,36,0.0)); }
+    }
+
+    .subtitle{
+      margin: 0 0 18px;
+      font-size: clamp(16px, 2.2vw, 19px);
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 70ch;
+    }
+
+    .message{
+      margin-top: 12px;
+      padding: 16px 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.16);
+      line-height: 1.65;
+      color: rgba(255,255,255,0.92);
+      font-size: clamp(15px, 2.1vw, 18px);
+    }
+
+    .from{
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .signature{
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .btn{
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: linear-gradient(135deg, rgba(251,191,36,0.22), rgba(56,189,248,0.12));
+      color: white;
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform .12s ease, background .12s ease;
+      user-select: none;
+    }
+    .btn:hover{ transform: translateY(-1px); background: linear-gradient(135deg, rgba(20,184,166,0.22), rgba(56,189,248,0.16)); }
+    .btn:active{ transform: translateY(0px); }
+
+    /* Right-side interactive feature */
+    .sparkle-card{
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(0,0,0,0.16);
+      padding: 18px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      min-height: 240px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit{
+      width: 180px;
+      height: 180px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255,255,255,0.28);
+      position: relative;
+      animation: spin 10s linear infinite;
+    }
+
+    @keyframes spin{
+      to { transform: rotate(360deg); }
+    }
+
+    .orb{
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(251,191,36,0.98);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateX(90px);
+      box-shadow: 0 0 22px rgba(251,191,36,0.75);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* bigger tap target without changing visuals */
+    .orb::before{
+      content:"";
+      position:absolute;
+      inset:-14px;
+      border-radius:999px;
+      background:transparent;
+    }
+
+    .center-badge{
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+    }
+
+    .center-badge > div{
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(11,18,40,0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      max-width: 26ch;
+      line-height: 1.35;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .tiny{
+      display: block;
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    @media (max-width: 520px){
+      .card{ backdrop-filter: blur(8px); }
+      .sparkle-card{ min-height: 220px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="float-layer" id="floatLayer" aria-hidden="true"></div>
+  <div class="confetti-bg" id="bgConfetti" aria-hidden="true"></div>
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="card">
+      <div class="topline">
+        <div class="badge">🌸 Get Well Soon • ✨ Happy New Year 🌸</div>
+        <div class="confetti-cta">
+          <span class="hint" id="confettiHint">Sending you positive energy ✨</span>
+          <button class="btn" id="popConfetti" type="button">Pop confetti</button>
+        </div>
+      </div>
+
+      <div class="content">
+        <div>
+          <h1 class="title">Judith <span class="pulse">💖</span></h1>
+
+          <p class="subtitle" style="margin-top: 18px;">
+            Just a quick note to send love, strength, and hopefully a big smile your way. You are Loved, Valued and Appreciated!
+          </p>
+
+          <div class="message">
+            <strong>Wishing you a smooth recovery, Judith.</strong> 🌼<br/>
+            As we step into the New Year, I’m wishing you good health, calm days, and lots of reasons to smile.
+            We’re definitely missing your leadership and positivity around here, but your well-being comes first , so please take all the time you need.
+            I’m sending you the very best energy, along with far fewer “hospital vibes” (Officially requesting a fast checkout when you’re ready 😄).
+            <br/><br/>
+            <em>Rest up. Heal well. We’ll be right here when you’re feeling strong and ready , no rush at all. 😂</em>
+          </div>
+
+          <div class="from">
+            <div>
+              <div style="opacity:.8;">With care,</div>
+              <div class="signature">Tatenda</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sparkle-card" aria-hidden="false">
+          <div class="orbit" id="flowerOrbit" title="Tap the glowing dot when it hits the top">
+            <div class="orb" id="flowerOrb" aria-label="Tap to play" role="button" tabindex="0"></div>
+          </div>
+          <div class="center-badge">
+            <div>
+              🧩 Mini challenge
+              <span class="tiny">Tap the dot when it hits the top ✨</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Palette
+    const colors = [
+      "#38bdf8", // blue
+      "#14b8a6", // teal
+      "#fbbf24", // gold
+      "#fb7185", // pink
+      "#FFFFFF"  // sparkle
+    ];
+
+    // Challenge messages (with 1/3, 2/3, etc.)
+    const cheerLines = [
+      "1/3 , Calibrating optimism… please stand by 🤓",
+      "2/3 , Running health_check(): PASS ✅",
+      "3/3 , Almost there… final iteration 🔄"
+    ];
+
+    const finalMessage = "💐 Virtual flowers just for you, Judith! 💐";
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    // Floating icons
+    const floatLayer = document.getElementById("floatLayer");
+    const floatIcons = ["✨","💙","🌿","🌟","💫","🫶","🌼"];
+
+    function buildFloaters(){
+      floatLayer.innerHTML = "";
+      const COUNT = 26;
+      for(let i=0;i<COUNT;i++){
+        const f = document.createElement("div");
+        f.className = "floater";
+        f.textContent = floatIcons[Math.floor(Math.random()*floatIcons.length)];
+        f.style.setProperty("--x", rand(5, 95) + "vw");
+        f.style.setProperty("--y", rand(10, 92) + "vh");
+        f.style.setProperty("--s", rand(16, 28) + "px");
+        f.style.setProperty("--o", rand(0.25, 0.75));
+        f.style.setProperty("--d", rand(6, 12) + "s");
+        f.style.animationDelay = rand(0, 4) + "s";
+        floatLayer.appendChild(f);
+      }
+    }
+
+    // Background confetti (continuous)
+    const bgConfetti = document.getElementById("bgConfetti");
+    function buildBackgroundConfetti(){
+      bgConfetti.innerHTML = "";
+      const COUNT = 45;
+      for(let i=0;i<COUNT;i++){
+        const d = document.createElement("div");
+        d.className = "bg-dot";
+        const size = rand(6, 12);
+        d.style.setProperty("--s", size + "px");
+        d.style.setProperty("--x", rand(0, 100) + "vw");
+        d.style.setProperty("--y", rand(-40, 10) + "vh");
+        d.style.setProperty("--d", rand(7, 14) + "s");
+        d.style.setProperty("--o", rand(0.25, 0.7));
+        d.style.setProperty("--drift", rand(-40, 40) + "px");
+        d.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+        d.style.animationDelay = rand(0, 6) + "s";
+        bgConfetti.appendChild(d);
+      }
+    }
+
+    // Burst confetti (button)
+    const confetti = document.getElementById("confetti");
+    const btn = document.getElementById("popConfetti");
+    const hint = document.getElementById("confettiHint");
+
+    function burstConfetti(){
+      confetti.innerHTML = "";
+      const pieces = 240;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+
+      for(let i=0;i<pieces;i++){
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+
+        const x = rand(0, vw);
+        const y = rand(0, vh * 0.35);
+        const dx = rand(-300, 300);
+        const dy = rand(-240, 320);
+        const size = rand(6, 15);
+        const isSquare = Math.random() < 0.45;
+
+        p.style.setProperty("--x", x + "px");
+        p.style.setProperty("--y", y + "px");
+        p.style.setProperty("--dx", dx + "px");
+        p.style.setProperty("--dy", dy + "px");
+        p.style.setProperty("--s", size + "px");
+        p.style.setProperty("--r", isSquare ? "6px" : "999px");
+        p.style.setProperty("--c", colors[Math.floor(Math.random() * colors.length)]);
+
+        p.style.animationDelay = rand(0, 200) + "ms";
+        p.style.animationDuration = rand(900, 1500) + "ms";
+
+        confetti.appendChild(p);
+      }
+
+      setTimeout(() => { confetti.innerHTML = ""; }, 1900);
+    }
+
+    // Flowers
+    const flowerOrb = document.getElementById("flowerOrb");
+    const flowerOrbit = document.getElementById("flowerOrbit");
+    const flowerEmojis = ["🌸","🌼","🌷","💐","🌺"];
+
+    let score = 0;
+    let solved = false;
+
+    function flowerBurst(x, y, pieces = 24){
+      for(let i=0;i<pieces;i++){
+        const f = document.createElement("div");
+        f.textContent = flowerEmojis[Math.floor(Math.random()*flowerEmojis.length)];
+        f.style.position = "fixed";
+        f.style.left = x + "px";
+        f.style.top = y + "px";
+        f.style.fontSize = rand(18, 28) + "px";
+        f.style.pointerEvents = "none";
+        f.style.zIndex = 12;
+
+        const dx = rand(-320, 320);
+        const dy = rand(-280, 240);
+
+        f.animate([
+          { transform: "translate(-50%,-50%) scale(0.3)", opacity: 0 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1)`, opacity: 1 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 180}px)) scale(0.9)`, opacity: 0 }
+        ], {
+          duration: 1800,
+          easing: "cubic-bezier(.16,.84,.44,1)"
+        });
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1900);
+      }
+    }
+
+    function massiveFlowerFinale(){
+      // Multiple waves for a dramatic "all over the page" effect
+      const waves = 7;
+      const perWave = 160;
+
+      for(let w=0; w<waves; w++){
+        setTimeout(() => {
+          // random scatter positions per wave
+          for(let i=0;i<perWave;i++){
+            flowerBurst(rand(0, window.innerWidth), rand(0, window.innerHeight), 1);
+          }
+        }, w * 180);
+      }
+
+      // plus a big centered bloom
+      setTimeout(() => {
+        flowerBurst(window.innerWidth/2, window.innerHeight/2, 180);
+      }, 420);
+    }
+
+    function isOrbInTopZone(){
+      const rect = flowerOrbit.getBoundingClientRect();
+      const orbRect = flowerOrb.getBoundingClientRect();
+      const centerY = rect.top + rect.height / 2;
+      return orbRect.top < centerY - rect.height * 0.35;
+    }
+
+    function handleOrbTap(){
+      if(solved) return;
+
+      if(isOrbInTopZone()){
+        score = Math.min(3, score + 1);
+
+        if(score < 3){
+          hint.textContent = cheerLines[score - 1] || `${score}/3 , keep going`;
+          return;
+        }
+
+        // score === 3
+        solved = true;
+        hint.textContent = finalMessage;
+        setTimeout(massiveFlowerFinale, 220);
+      } else {
+        hint.textContent = "Nice try , try again 🎯";
+      }
+    }
+
+    // Wire up events
+    function init(){
+      buildFloaters();
+      buildBackgroundConfetti();
+
+      window.addEventListener("resize", () => {
+        buildFloaters();
+        buildBackgroundConfetti();
+      });
+
+      btn.addEventListener("click", () => {
+        burstConfetti();
+        hint.textContent = "Sending you positive energy ✨";
+      });
+
+      // pointerdown feels best on mobile, avoids delayed click
+      flowerOrb.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        handleOrbTap();
+      }, { passive: false });
+
+      flowerOrb.addEventListener("keydown", (e) => {
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          handleOrbTap();
+        }
+      });
+
+      // --- Lightweight "tests" (sanity checks) ---
+      console.assert(!!flowerOrb, "Expected #flowerOrb to exist");
+      console.assert(!!flowerOrbit, "Expected #flowerOrbit to exist");
+      console.assert(!!btn, "Expected #popConfetti to exist");
+      console.assert(typeof flowerBurst === "function", "Expected flowerBurst to be a function");
+      console.assert(typeof burstConfetti === "function", "Expected burstConfetti to be a function");
+      console.assert(typeof handleOrbTap === "function", "Expected handleOrbTap to be a function");
+
+      // Additional tests
+      console.assert(Array.isArray(cheerLines) && cheerLines.length === 3, "Expected cheerLines to have 3 messages");
+      console.assert(typeof finalMessage === "string" && finalMessage.includes("Virtual"), "Expected finalMessage to be set");
+      console.assert(typeof massiveFlowerFinale === "function", "Expected massiveFlowerFinale to be a function");
+
+      // Smoke test: create a tiny hidden burst off-screen (should not throw)
+      try {
+        flowerBurst(-9999, -9999, 1);
+        console.assert(true, "Smoke test: flowerBurst did not throw");
+      } catch (err) {
+        console.assert(false, "Smoke test failed: flowerBurst threw an error");
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
